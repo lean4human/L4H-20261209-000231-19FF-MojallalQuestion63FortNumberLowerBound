@@ -24,6 +24,30 @@
           "value": "本题问零迫数等于分数零迫数时，是否总能选出至少相当于零迫数一半的两两不交堡垒。定理 1.2 的连通图例子达到所问的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has all three numerical values zero, checked against the frozen target in Lean. Disconnected graphs are within scope. For odd Z the natural-number form still means the real half bound.",
+        "correspondence": {
+          "conclusion": "Twice the fort number is at least the zero forcing number.",
+          "correspondence": "Relabeling the finite vertex set as Fin n preserves the graph and each feasible family, cover and cost. The finite integer extrema are attained. The fractional optimization attains its infimum on the compact feasible sublevel set of the all-ones cost. Multiplying the real half bound by two gives the natural-number inequality.",
+          "definitions": "The fort predicate excludes exactly one adjacent vertex of a nonempty subset for each outside vertex. Fort packing is the maximum disjoint family size, integral cover is the minimum fort transversal size, and fractional cover is the minimum nonnegative real weight total satisfying the unit fort inequalities.",
+          "hypotheses": "The graph is finite, simple and undirected. For the same graph the fractional zero forcing number equals the integral zero forcing number cast to the reals.",
+          "reviewer": "site-review-yL8DPOFQREkIBI1u74EY5e6ST9CWpUY0GNRiITE0gwo",
+          "scope": "Question 6.3 covers the full finite graph domain from §2. Question 6.1 concerns the fractional zero forcing versus maximum nullity gap on connected graphs, and Question 6.2 concerns the additive zero forcing versus fort number gap on connected graphs satisfying the equality premise.",
+          "source_statement": "Seyed Ahmad Mojallal, On two open problems concerning fractional zero forcing, arXiv:2612.08785v1 (5 December 2026), §6, Question 6.3, printed and PDF p. 17. The frozen manuscript states the same conditional half bound."
+        },
+        "dependencies": "The original definitions and characterization are in §§1–2, and the fractional cover is equation (2.1). Lean 4.35.0 elaborated the frozen target using its registered Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "All n : ℕ and all Mathlib SimpleGraph (Fin n). Fort and integral cover sizes lie in ℕ, and weights and fractional costs lie in ℝ.",
+        "evidence": {
+          "audit_sha256": "47c63f0af4617d39c172e67cc3feaefec617aa5d4a4aa6a12dfd6b323f922112",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b93172fe17108132723e9c0e8ac8da488a774e3e5185b18515eb35f02dc0485"
+        },
+        "nonvacuity": "Theorem 1.2 supplies graphs with Z* = Z = 2 and fort number one. These satisfy the premise and attain the proposed bound.",
+        "preparer": "site-publication-5237695ddd737168589a5093c78d66ad3c69a69a",
+        "reviewer": "site-review-yL8DPOFQREkIBI1u74EY5e6ST9CWpUY0GNRiITE0gwo",
+        "source_sha256": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f",
+        "target_digest": "30781d8644da7c39f84034b88ed6188da3bf049cb872b2621937bc7faa58d3b9"
+      },
       "source": {
         "authors": [
           "Seyed Ahmad Mojallal"
@@ -34,7 +58,7 @@
         "revision": "5237695ddd737168589a5093c78d66ad3c69a69a",
         "sha256": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30781d8644da7c39f84034b88ed6188da3bf049cb872b2621937bc7faa58d3b9"
     }
   }
