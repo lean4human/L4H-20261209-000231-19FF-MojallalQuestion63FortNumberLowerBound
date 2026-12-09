@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fort is a nonempty vertex set $F$ such that every vertex outside $F$ has a number of neighbors in $F$ different from one.",
+      "id": "fort",
+      "lean_fragment": "F.Nonempty ∧ ∀ v ∉ F, ¬ ∃! u, u ∈ F ∧ G.Adj v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fort number $\\operatorname{ft}(G)$ is the largest size of a pairwise disjoint family of forts.",
+      "id": "fort-packing",
+      "lean_fragment": "sSup {k : ℕ | ∃ F : Fin k → Finset (Fin n),\n    (∀ i, mojallalQ63IsFort G (F i)) ∧ Pairwise (fun i j => Disjoint (F i) (F j))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero forcing number $Z(G)$ is the smallest size of a set meeting every fort, by the fort characterization of zero forcing sets.",
+      "id": "integral-cover",
+      "lean_fragment": "sInf {k : ℕ | ∃ B : Finset (Fin n), B.card = k ∧\n    ∀ F : Finset (Fin n), mojallalQ63IsFort G F → (B ∩ F).Nonempty}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fractional zero forcing number $Z^*(G)$ is the minimum total of nonnegative real vertex weights whose sum on each fort is at least one.",
+      "id": "fractional-cover",
+      "lean_fragment": "sInf {cost : ℝ | ∃ w : Fin n → ℝ,\n    (∀ v, 0 ≤ w v) ∧\n    (∀ F : Finset (Fin n), mojallalQ63IsFort G F → 1 ≤ ∑ v ∈ F, w v) ∧\n    cost = ∑ v, w v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $Z^*(G)=Z(G)$.",
+      "id": "equality-premise",
+      "lean_fragment": "mojallalQ63FractionalZeroForcing G = (mojallalQ63ZeroForcing G : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $\\operatorname{ft}(G)\\ge \\frac{Z(G)}{2}$?",
+      "id": "half-bound",
+      "lean_fragment": "mojallalQ63ZeroForcing G ≤ 2 * mojallalQ63FortNumber G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5237695ddd737168589a5093c78d66ad3c69a69a",
+  "reading": {
+    "en": {
+      "contribution": "Question 6.3 asks whether every finite simple undirected graph with equal integral and fractional zero forcing numbers admits a disjoint fort packing of size at least half the zero forcing number. The Lean statement expresses this using the equivalent doubled inequality.",
+      "credit": "Seyed Ahmad Mojallal posed Question 6.3 and gave the equality examples in Theorem 1.2. Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal and Houston Schuerger introduced the fort and fractional zero forcing numbers and posed the earlier equality question.",
+      "motivation": "Mojallal shows that equal integral and fractional zero forcing numbers can coexist with a strictly smaller fort packing. The connected examples in Section 4 attain a fort number equal to half the zero forcing number.",
+      "statement": "Let $G$ be a finite simple undirected graph with $Z^*(G)=Z(G)$. Must $\\operatorname{ft}(G)\\ge \\frac{Z(G)}{2}$?",
+      "title": "Mojallal’s Question 6.3 on a lower bound for the fort number"
+    },
+    "zh": {
+      "contribution": "第 6.3 问询问，零迫数等于分数零迫数时，任意有限简单无向图是否都能选出至少相当于零迫数一半的两两不交堡垒。Lean 将下界等价写为零迫数不超过堡垒数的两倍。",
+      "credit": "Seyed Ahmad Mojallal 提出第 6.3 问，并在定理 1.2 给出达到下界的例子。Thomas R. Cameron、Leslie Hogben、Franklin H. J. Kenter、Seyed Ahmad Mojallal 和 Houston Schuerger 引入堡垒数与分数零迫数，并提出此前的等价性问题。",
+      "motivation": "Mojallal 的第 4 节给出连通图，其中零迫数和分数零迫数相等，堡垒数恰为零迫数的一半。",
+      "statement": "设 $G$ 为有限简单无向图，且 $Z^*(G)=Z(G)$。是否必有 $\\operatorname{ft}(G)\\ge \\frac{Z(G)}{2}$？",
+      "title": "Mojallal 第 6.3 问的堡垒数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-000231-19FF-MojallalQuestion63FortNumberLowerBound",
+  "review_scope": {
+    "boundary_cases": "The empty graph has all three numerical values zero, checked against the frozen target in Lean. Disconnected graphs are within scope. For odd Z the natural-number form still means the real half bound.",
+    "correspondence": {
+      "conclusion": "Twice the fort number is at least the zero forcing number.",
+      "correspondence": "Relabeling the finite vertex set as Fin n preserves the graph and each feasible family, cover and cost. The finite integer extrema are attained. The fractional optimization attains its infimum on the compact feasible sublevel set of the all-ones cost. Multiplying the real half bound by two gives the natural-number inequality.",
+      "definitions": "The fort predicate excludes exactly one adjacent vertex of a nonempty subset for each outside vertex. Fort packing is the maximum disjoint family size, integral cover is the minimum fort transversal size, and fractional cover is the minimum nonnegative real weight total satisfying the unit fort inequalities.",
+      "hypotheses": "The graph is finite, simple and undirected. For the same graph the fractional zero forcing number equals the integral zero forcing number cast to the reals.",
+      "reviewer": "site-review-yL8DPOFQREkIBI1u74EY5e6ST9CWpUY0GNRiITE0gwo",
+      "scope": "Question 6.3 covers the full finite graph domain from §2. Question 6.1 concerns the fractional zero forcing versus maximum nullity gap on connected graphs, and Question 6.2 concerns the additive zero forcing versus fort number gap on connected graphs satisfying the equality premise.",
+      "source_statement": "Seyed Ahmad Mojallal, On two open problems concerning fractional zero forcing, arXiv:2612.08785v1 (5 December 2026), §6, Question 6.3, printed and PDF p. 17. The frozen manuscript states the same conditional half bound."
+    },
+    "dependencies": "The original definitions and characterization are in §§1–2, and the fractional cover is equation (2.1). Lean 4.35.0 elaborated the frozen target using its registered Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "All n : ℕ and all Mathlib SimpleGraph (Fin n). Fort and integral cover sizes lie in ℕ, and weights and fractional costs lie in ℝ.",
+    "nonvacuity": "Theorem 1.2 supplies graphs with Z* = Z = 2 and fort number one. These satisfy the premise and attain the proposed bound.",
+    "preparer": "site-publication-5237695ddd737168589a5093c78d66ad3c69a69a",
+    "reviewer": "site-review-yL8DPOFQREkIBI1u74EY5e6ST9CWpUY0GNRiITE0gwo",
+    "source_sha256": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f",
+    "target_digest": "30781d8644da7c39f84034b88ed6188da3bf049cb872b2621937bc7faa58d3b9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "Question 6.3, §6, printed p. 17 in arXiv:2612.08785v1. Definitions and the graph convention are on pp. 1–2, with the fractional cover in equation (2.1).",
+    "path": "README.md",
+    "prior_credit": "Mojallal posed Question 6.3 and constructed connected equality examples in Theorem 1.2 and Section 4, where the fort number is one and both zero forcing parameters are two. Cameron, Hogben, Kenter, Mojallal, and Schuerger introduced the fort and fractional zero forcing numbers and posed the stronger equality question (Question 4.17 in arXiv:2310.17904v3, cited by Mojallal as Question 4.24 in the journal version).",
+    "revision": "5237695ddd737168589a5093c78d66ad3c69a69a",
+    "sha256": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f"
+  },
+  "source_digest": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f",
+  "sources": {
+    "README.md": {
+      "sha256": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Order.Lattice.Nat\n\nopen scoped BigOperators\n\n/-- A fort is nonempty and no vertex outside it has exactly one neighbor in it. -/\ndef mojallalQ63IsFort {n : ℕ} (G : SimpleGraph (Fin n))\n    (F : Finset (Fin n)) : Prop :=\n  F.Nonempty ∧ ∀ v ∉ F, ¬ ∃! u, u ∈ F ∧ G.Adj v u\n\n/-- The maximum number of pairwise disjoint forts. -/\nnoncomputable def mojallalQ63FortNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {k : ℕ | ∃ F : Fin k → Finset (Fin n),\n    (∀ i, mojallalQ63IsFort G (F i)) ∧ Pairwise (fun i j => Disjoint (F i) (F j))}\n\n/-- The minimum size of a zero forcing set, using the fort transversal characterization. -/\nnoncomputable def mojallalQ63ZeroForcing {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sInf {k : ℕ | ∃ B : Finset (Fin n), B.card = k ∧\n    ∀ F : Finset (Fin n), mojallalQ63IsFort G F → (B ∩ F).Nonempty}\n\n/-- The optimal value of the fractional fort cover in equation (2.1). -/\nnoncomputable def mojallalQ63FractionalZeroForcing {n : ℕ}\n    (G : SimpleGraph (Fin n)) : ℝ :=\n  sInf {cost : ℝ | ∃ w : Fin n → ℝ,\n    (∀ v, 0 ≤ w v) ∧\n    (∀ F : Finset (Fin n), mojallalQ63IsFort G F → 1 ≤ ∑ v ∈ F, w v) ∧\n    cost = ∑ v, w v}\n\n/-- Mojallal's Question 6.3, with the inequality multiplied by two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    mojallalQ63FractionalZeroForcing G = (mojallalQ63ZeroForcing G : ℝ) →\n    mojallalQ63ZeroForcing G ≤ 2 * mojallalQ63FortNumber G\n",
+    "state": "preparing",
+    "target_digest": "30781d8644da7c39f84034b88ed6188da3bf049cb872b2621937bc7faa58d3b9"
+  },
+  "target_id": "proposition"
+}

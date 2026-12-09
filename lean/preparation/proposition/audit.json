@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 represents the empty graph. Disconnected graphs are included.",
+      "clause": "graph-domain",
+      "conclusion": "The implication applies to the full graph domain of the question.",
+      "definitions": "Fin n is a labeled n-element vertex type and SimpleGraph supplies symmetric, irreflexive adjacency.",
+      "dependencies": "Mojallal §2, p. 2, supplies the global graph convention. Mathlib SimpleGraph implements the adjacency conditions.",
+      "hypotheses": "Every finite vertex set admits a bijection with Fin n. The graph structures and all three numerical invariants transport along this bijection.",
+      "nonvacuity": "Every graph used in Theorem 1.2 admits a labeling on Fin n.",
+      "quantifiers": "Every natural vertex count and every simple graph on that vertex set.",
+      "scope_and_credit": "Questions 6.1 and 6.2 explicitly specify connected graphs. Mojallal states Question 6.3 under the global convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set fails nonemptiness. The entire vertex set is a fort when the graph is nonempty.",
+      "clause": "fort",
+      "conclusion": "The conjunction defines exactly the forts of G.",
+      "definitions": "The unique-existence expression describes precisely a singleton intersection of the neighbor set with F.",
+      "dependencies": "The fort definition appears in the original paper §1, p. 1.",
+      "hypotheses": "Only outside vertices are tested, using adjacency to vertices inside F.",
+      "nonvacuity": "The full set of vertices in a one-vertex graph is a fort.",
+      "quantifiers": "For every vertex outside a given nonempty finite vertex subset.",
+      "scope_and_credit": "The same fort predicate is used for both covers and the disjoint packing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family is feasible, and it is the only possible family size for the empty graph.",
+      "clause": "fort-packing",
+      "conclusion": "The extremum is the fort number in §1.",
+      "definitions": "The supremum of attainable k is the maximum because the set contains zero and is bounded by n.",
+      "dependencies": "Mojallal §1 cites the fort number introduced by Cameron, Hogben, Kenter, Mojallal and Schuerger.",
+      "hypotheses": "Nonempty pairwise disjoint forts supply distinct representative vertices. Repeated members are excluded by nonemptiness and disjointness.",
+      "nonvacuity": "A nonempty graph has at least one fort, its full vertex set.",
+      "quantifiers": "The family has k indexed members, every member is a fort, and every pair at distinct indices is disjoint.",
+      "scope_and_credit": "The maximum ranges over all forts, as in the source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex set is a feasible cover when n = 0.",
+      "clause": "integral-cover",
+      "conclusion": "The minimum equals the ordinary zero forcing number by the source characterization.",
+      "definitions": "A nonempty intersection implements meeting a fort, and B.card is the cardinality being minimized.",
+      "dependencies": "Section 2 proves the characterization using the first force entering a fort and the unfilled set of a stalled process.",
+      "hypotheses": "The full vertex set is feasible, so natural-number infimum is a minimum.",
+      "nonvacuity": "A one-vertex graph requires its sole vertex in every feasible cover.",
+      "quantifiers": "The minimization runs over subsets B that meet every fort of the same graph G.",
+      "scope_and_credit": "This is the same zero forcing number used in the premise and conclusion of Question 6.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 the unique weight function has cost zero and there are no forts.",
+      "clause": "fractional-cover",
+      "conclusion": "The cost function attains the infimum on the closed feasible sublevel set, giving the minimum in equation (2.1).",
+      "definitions": "The cost is the total vertex weight. All constraints in equation (2.1) appear in the feasible set.",
+      "dependencies": "Mojallal §2 gives the all-fort formulation. Covering the inclusion-minimal forts is equivalent by nonnegativity and the finiteness of the vertex set.",
+      "hypotheses": "The all-ones assignment is feasible. Nonnegativity bounds costs below and puts the cost-at-most-n sublevel set inside the compact cube [0,n]^n.",
+      "nonvacuity": "The all-ones assignment works for every graph because each fort is nonempty.",
+      "quantifiers": "One real weight per vertex and one coverage inequality per fort.",
+      "scope_and_credit": "The definition is the fractional transversal quantity credited in §1 to Cameron, Hogben, Kenter, Mojallal and Schuerger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three parameters are zero for the empty graph, and the premise holds there.",
+      "clause": "equality-premise",
+      "conclusion": "The requested fort packing bound follows conditionally in the target.",
+      "definitions": "The integral zero forcing number is cast to the reals for comparison with the real fractional value.",
+      "dependencies": "Question 6.3 gives the hypothesis explicitly. Section 2 and equation (2.1) give the two cover values.",
+      "hypotheses": "The equality is between the two cover numbers of the same graph.",
+      "nonvacuity": "Theorem 1.2 exhibits connected graphs with Z* = Z = 2 and fort number one.",
+      "quantifiers": "For each graph the equality is the premise of its implication.",
+      "scope_and_credit": "The earlier Cameron et al. equivalence question asks about equality with the fort number. Mojallal’s examples show why a weaker bound is considered.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence of the inequalities applies to both even and odd Z, including zero.",
+      "clause": "half-bound",
+      "conclusion": "A disjoint fort packing can be chosen of size at least half the zero forcing number if the assertion holds.",
+      "definitions": "Multiplying the source real inequality by positive two and applying order- and multiplication-preservation of natural casts gives the Lean inequality.",
+      "dependencies": "The inequality is the conclusion of §6 Question 6.3. The real division equivalence was checked in Lean against the frozen target.",
+      "hypotheses": "The prior implication premise is the equality of the two zero forcing parameters.",
+      "nonvacuity": "Theorem 1.2 gives equality at Z = 2 and ft = 1.",
+      "quantifiers": "The bound concerns every graph covered by the premise, with the same fixed factor of two.",
+      "scope_and_credit": "Mojallal posed the half-bound question. The cited examples establish attainment of the factor for that family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b93172fe17108132723e9c0e8ac8da488a774e3e5185b18515eb35f02dc0485",
+  "repository": "lean4human/L4H-20261209-000231-19FF-MojallalQuestion63FortNumberLowerBound",
+  "reviewer_operation": "site-review-yL8DPOFQREkIBI1u74EY5e6ST9CWpUY0GNRiITE0gwo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 6.3 in the fixed arXiv v1 HTML and p. 17 of the PDF gives exactly the equality premise and half-bound conclusion. Section 2 supplies the finite, simple, undirected graph convention and specifies the empty graph values. The exact fort predicate and each of the three optimization problems preserve the original definitions in both frozen languages and Lean. Relabeling transports all feasible objects and objectives. The Lean half-bound equivalence and empty graph values were compiled independently. The later unboundedness questions have different quantified conclusions. The examples in §4 and the disjoint unions in Theorem 5.2 attain the proposed half bound, and the fixed TrureTuring bounded-degree declaration settles the distinct maximum-nullity gap of Question 6.1.",
+  "source_digest": "66cbdb2cdc55d80e68eb691219dd554f91f75a0041aabaddba88c422725ea89f",
+  "target_id": "proposition"
+}
